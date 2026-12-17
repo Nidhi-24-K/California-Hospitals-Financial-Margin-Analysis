@@ -1,0 +1,94 @@
+createOrReplace
+
+	table _Measures
+
+		measure 'Total Operating Revenue' = SUM(fact_hospital_quarterly[operating_revenue])
+			formatString: $#,0;-$#,0;$0
+			displayFolder: 01_Core Totals & Margins
+
+		measure 'Total Operating Expenses' = SUM(fact_hospital_quarterly[total_operating_expenses])
+			formatString: $#,0;-$#,0;$0
+			displayFolder: 01_Core Totals & Margins
+
+		measure 'Total Operating Income' = SUM(fact_hospital_quarterly[operating_income])
+			formatString: $#,0;-$#,0;$0
+			displayFolder: 01_Core Totals & Margins
+
+		measure 'Operating Margin %' = DIVIDE([Total Operating Income], [Total Operating Revenue], 0)
+			formatString: 0.00%
+			displayFolder: 01_Core Totals & Margins
+
+		measure 'Total Margin %' = DIVIDE([Total Operating Income] + SUM(fact_hospital_quarterly[net_nonoperating_revenue]), [Total Operating Revenue], 0)
+			formatString: 0.00%
+			displayFolder: 01_Core Totals & Margins
+
+		measure 'Margin 2025 Q1' = CALCULATE([Operating Margin %], dim_quarter[reporting_quarter] = 20251)
+			formatString: 0.00%
+			displayFolder: 02_Trends (25Q1 vs 26Q2)
+
+		measure 'Margin 2026 Q2' = CALCULATE([Operating Margin %], dim_quarter[reporting_quarter] = 20262)
+			formatString: 0.00%
+			displayFolder: 02_Trends (25Q1 vs 26Q2)
+
+		measure 'Margin Change (pp)' = IF(NOT ISBLANK([Margin 2025 Q1]) && NOT ISBLANK([Margin 2026 Q2]), [Margin 2026 Q2] - [Margin 2025 Q1])
+			formatString: +0.00%;-0.00%;0.00%
+			displayFolder: 02_Trends (25Q1 vs 26Q2)
+
+		measure 'Revenue % Change' = VAR S = CALCULATE([Total Operating Revenue], dim_quarter[reporting_quarter] = 20251) VAR E = CALCULATE([Total Operating Revenue], dim_quarter[reporting_quarter] = 20262) RETURN IF(S > 0 && E > 0, DIVIDE(E - S, S))
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 02_Trends (25Q1 vs 26Q2)
+
+		measure 'Expense % Change' = VAR S = CALCULATE([Total Operating Expenses], dim_quarter[reporting_quarter] = 20251) VAR E = CALCULATE([Total Operating Expenses], dim_quarter[reporting_quarter] = 20262) RETURN IF(S > 0 && E > 0, DIVIDE(E - S, S))
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 02_Trends (25Q1 vs 26Q2)
+
+		measure 'Hospitals Negative Margin' = COUNTROWS(FILTER(VALUES(dim_hospital[hospital_id]), [Operating Margin %] < 0 && [Total Operating Revenue] > 0))
+			formatString: #,0
+			displayFolder: 03_Triage & KPIs
+
+		measure 'Review Priority' = SWITCH(TRUE(), ISBLANK([Margin 2026 Q2]), "Incomplete Data", [Margin 2026 Q2] < 0 && [Margin Change (pp)] < -0.02, "1 - High Priority", [Margin 2026 Q2] < 0 || [Margin Change (pp)] < -0.03, "2 - Watchlist", "3 - Stable")
+			displayFolder: 03_Triage & KPIs
+
+		measure 'Op Rev per Discharge' = DIVIDE([Total Operating Revenue], SUM(fact_hospital_quarterly[total_discharges]))
+			formatString: $#,0;-$#,0;$0
+			displayFolder: 04_Root Cause Drivers
+
+		measure 'Op Exp per Discharge' = DIVIDE([Total Operating Expenses], SUM(fact_hospital_quarterly[total_discharges]))
+			formatString: $#,0;-$#,0;$0
+			displayFolder: 04_Root Cause Drivers
+
+		measure 'Commercial Net Rev' = SUM(fact_hospital_quarterly[third_party_net_revenue]) + SUM(fact_hospital_quarterly[third_party_managed_care_net_revenue])
+			formatString: $#,0;-$#,0;$0
+			displayFolder: 04_Root Cause Drivers
+
+		measure 'Medicare Net Rev' = SUM(fact_hospital_quarterly[medicare_net_revenue]) + SUM(fact_hospital_quarterly[medicare_managed_care_net_revenue])
+			formatString: $#,0;-$#,0;$0
+			displayFolder: 04_Root Cause Drivers
+
+		measure 'Medi-Cal Net Rev' = SUM(fact_hospital_quarterly[medi_cal_net_revenue]) + SUM(fact_hospital_quarterly[medi_cal_managed_care_net_revenue])
+			formatString: $#,0;-$#,0;$0
+			displayFolder: 04_Root Cause Drivers
+
+		measure 'Other & Indigent Net Rev' = SUM(fact_hospital_quarterly[total_net_patient_revenue]) - ([Commercial Net Rev] + [Medicare Net Rev] + [Medi-Cal Net Rev])
+			formatString: $#,0;-$#,0;$0
+			displayFolder: 04_Root Cause Drivers
+
+		measure 'Bad Debt %' = DIVIDE(SUM(fact_hospital_quarterly[bad_debt]), SUM(fact_hospital_quarterly[total_net_patient_revenue]))
+			formatString: 0.00%
+			displayFolder: 04_Root Cause Drivers
+
+		measure 'ALOS' = DIVIDE(SUM(fact_hospital_quarterly[total_inpatient_days]), SUM(fact_hospital_quarterly[total_discharges]))
+			formatString: 0.00
+			displayFolder: 04_Root Cause Drivers
+
+		measure 'Staffed Bed Occupancy %' = DIVIDE(SUM(fact_hospital_quarterly[total_inpatient_days]), SUMX(fact_hospital_quarterly, fact_hospital_quarterly[staffed_beds] * SWITCH(RELATED(dim_quarter[quarter]), 1, 90, 2, 91, 92)))
+			formatString: 0.0%
+			displayFolder: 04_Root Cause Drivers
+
+		measure 'Total Discharges' = SUM(fact_hospital_quarterly[total_discharges])
+			formatString: #,0
+			displayFolder: 04_Root Cause Drivers
+
+		measure 'Total Outpatient Visits' = SUM(fact_hospital_quarterly[total_outpatient_visits])
+			formatString: #,0
+			displayFolder: 04_Root Cause Drivers

@@ -1,0 +1,83 @@
+table dim_hospital
+	lineageTag: 84b64fe0-a937-44e7-b58f-a83630cd2112
+
+	column hospital_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fae11e0d-2f98-4074-88c6-1d83c35fbb02
+		summarizeBy: none
+		sourceColumn: hospital_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hospital_name
+		dataType: string
+		lineageTag: 61ff02aa-b7eb-46ed-b913-213939a2c03f
+		summarizeBy: none
+		sourceColumn: hospital_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column county
+		dataType: string
+		lineageTag: 8c7e5546-5704-4384-a09c-2d91e12bd339
+		summarizeBy: none
+		sourceColumn: county
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownership_type
+		dataType: string
+		lineageTag: e2cc05fd-432f-434d-be70-5586fd8c2d8e
+		summarizeBy: none
+		sourceColumn: ownership_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column hospital_type
+		dataType: string
+		lineageTag: e054100f-0a16-4578-8b7c-07d6552a56bd
+		summarizeBy: none
+		sourceColumn: hospital_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Review Priority' =
+			
+			VAR M1 = DIVIDE(
+			    CALCULATE(SUM(fact_hospital_quarterly[operating_income]), dim_quarter[reporting_quarter] = 20251),
+			    CALCULATE(SUM(fact_hospital_quarterly[operating_revenue]), dim_quarter[reporting_quarter] = 20251)
+			)
+			VAR M2 = DIVIDE(
+			    CALCULATE(SUM(fact_hospital_quarterly[operating_income]), dim_quarter[reporting_quarter] = 20262),
+			    CALCULATE(SUM(fact_hospital_quarterly[operating_revenue]), dim_quarter[reporting_quarter] = 20262)
+			)
+			VAR Delta = IF(NOT ISBLANK(M1) && NOT ISBLANK(M2), M2 - M1)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(M2), "Incomplete Data",
+			    M2 < 0 && Delta < -0.02, "1 - High Priority",
+			    M2 < 0 || Delta < -0.03, "2 - Watchlist",
+			    "3 - Stable"
+			)
+		lineageTag: 5019a9ec-5a6d-45b5-9b5a-466c38af99bf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_hospital = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\nidhi\OneDrive\Desktop\Nidhi\California Hospital Performance\data\03_analytical_tables\dim_hospital.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"hospital_id", Int64.Type}, {"hospital_name", type text}, {"county", type text}, {"ownership_type", type text}, {"hospital_type", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","","Unknown",Replacer.ReplaceValue,{"county"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

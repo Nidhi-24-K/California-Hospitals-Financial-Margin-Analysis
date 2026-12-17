@@ -1,0 +1,8 @@
+relationship AutoDetected_9d5103ea-61db-4858-83f5-b2f3f5298970
+	fromColumn: fact_hospital_quarterly.hospital_id
+	toColumn: dim_hospital.hospital_id
+
+relationship AutoDetected_73ef5416-f1dc-42c9-954f-364b0965f309
+	fromColumn: fact_hospital_quarterly.reporting_quarter
+	toColumn: dim_quarter.reporting_quarter
+

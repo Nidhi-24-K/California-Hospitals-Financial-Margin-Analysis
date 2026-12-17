@@ -1,0 +1,19 @@
+{
+  "name": "Custom",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "filterCard": [
+          {
+            "$id": "Available",
+            "borderColor": {
+              "solid": {
+                "color": "#1a1a1a"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

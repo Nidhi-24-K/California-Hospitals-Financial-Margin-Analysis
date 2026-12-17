@@ -1,0 +1,322 @@
+table fact_hospital_quarterly
+	lineageTag: 4c03b312-705e-43d2-83b1-7336b69702e2
+
+	column hospital_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bd24bd59-f4e9-489a-ba07-dd671e2f5b0d
+		summarizeBy: none
+		sourceColumn: hospital_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reporting_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 948999d4-7172-4acf-9f6e-8977192cd047
+		summarizeBy: none
+		sourceColumn: reporting_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column staffed_beds
+		dataType: int64
+		formatString: 0
+		lineageTag: 76ac7014-c23b-4795-8dea-72dd9e6e8df8
+		summarizeBy: sum
+		sourceColumn: staffed_beds
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_discharges
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c7768b4-b447-4065-9ea1-1b1070b7e4ae
+		summarizeBy: sum
+		sourceColumn: total_discharges
+
+		annotation SummarizationSetBy = Automatic
+
+	column ltc_discharges
+		dataType: int64
+		formatString: 0
+		lineageTag: 21d428c7-245d-4745-9b4e-4447f0ded9ad
+		summarizeBy: sum
+		sourceColumn: ltc_discharges
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_inpatient_days
+		dataType: int64
+		formatString: 0
+		lineageTag: e2cafea8-1ea3-4dec-9671-87f2708b1cce
+		summarizeBy: sum
+		sourceColumn: total_inpatient_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column ltc_inpatient_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 80a01afb-7b5f-4625-8cd8-a98f1f87b211
+		summarizeBy: sum
+		sourceColumn: ltc_inpatient_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_outpatient_visits
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c1f0495-31af-4c8a-a3da-31120bbc8276
+		summarizeBy: sum
+		sourceColumn: total_outpatient_visits
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicare_capitation_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: adf26dce-897f-483f-b130-8d15f5126719
+		summarizeBy: sum
+		sourceColumn: medicare_capitation_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column medi_cal_capitation_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: f333bca7-5f4a-4f8d-b72f-c0b5895fd127
+		summarizeBy: sum
+		sourceColumn: medi_cal_capitation_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_capitation_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: fa879388-8a15-4b1d-8749-c7119c938f2c
+		summarizeBy: sum
+		sourceColumn: county_capitation_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column third_party_capitation_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c6bd00c-9095-464a-b17c-291dbd2f6a09
+		summarizeBy: sum
+		sourceColumn: third_party_capitation_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_capitation_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: 93b67807-c8bf-4d97-9fa7-0a020073d427
+		summarizeBy: sum
+		sourceColumn: total_capitation_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicare_net_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: eb5a2c88-e76a-466d-afa7-4398a2de8f9a
+		summarizeBy: sum
+		sourceColumn: medicare_net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicare_managed_care_net_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: a2e6585d-ab5d-4b9f-a0f5-4a0d4be882c5
+		summarizeBy: sum
+		sourceColumn: medicare_managed_care_net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column medi_cal_net_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a2555c6-4ccf-4718-8964-cbaaa1132ee5
+		summarizeBy: sum
+		sourceColumn: medi_cal_net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column medi_cal_managed_care_net_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: b53ca3ff-747a-4f92-b7eb-c96995a8f85b
+		summarizeBy: sum
+		sourceColumn: medi_cal_managed_care_net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_net_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: 53e9881e-100c-423b-af12-2cc9a65d7c4b
+		summarizeBy: sum
+		sourceColumn: county_net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_managed_care_net_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: 0eb5b477-f7f0-4b33-8280-a9714254ea8d
+		summarizeBy: sum
+		sourceColumn: county_managed_care_net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column third_party_net_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: acbf0fe2-390f-449c-8c9b-9d284a709f3b
+		summarizeBy: sum
+		sourceColumn: third_party_net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column third_party_managed_care_net_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: eae2bc90-3543-4ba6-a77a-4752eb895c1b
+		summarizeBy: sum
+		sourceColumn: third_party_managed_care_net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column indigent_net_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: aca7d471-7c13-4171-a2db-b849880d8f91
+		summarizeBy: sum
+		sourceColumn: indigent_net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_net_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: f05808e7-af2e-47aa-bb19-e16803a99e78
+		summarizeBy: sum
+		sourceColumn: other_net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_net_patient_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ac3672a-907b-427d-bded-2843ca8c3d20
+		summarizeBy: sum
+		sourceColumn: total_net_patient_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column bad_debt
+		dataType: int64
+		formatString: 0
+		lineageTag: 45b3cf47-6859-4e63-9aca-756542e8bb9c
+		summarizeBy: sum
+		sourceColumn: bad_debt
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_revenue_deductions
+		dataType: int64
+		formatString: 0
+		lineageTag: 02223d6c-d520-40b7-9e72-cbd659222ee9
+		summarizeBy: sum
+		sourceColumn: total_revenue_deductions
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_operating_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: 7391f3bd-4d0f-4734-89f9-c00a6e1b72ee
+		summarizeBy: sum
+		sourceColumn: other_operating_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_operating_expenses
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ff0ed13-9115-4466-8b04-ac58351a8c3a
+		summarizeBy: sum
+		sourceColumn: total_operating_expenses
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_depreciation_amortization
+		dataType: int64
+		formatString: 0
+		lineageTag: 57eb35f7-53db-434e-a1c1-5b312f54f119
+		summarizeBy: sum
+		sourceColumn: operating_depreciation_amortization
+
+		annotation SummarizationSetBy = Automatic
+
+	column physician_compensation
+		dataType: int64
+		formatString: 0
+		lineageTag: 391eead4-017b-4c1e-b643-c21f1e1bb5a1
+		summarizeBy: sum
+		sourceColumn: physician_compensation
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_nonoperating_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ed7b030-c321-4f48-9745-b13ed6007a60
+		summarizeBy: sum
+		sourceColumn: net_nonoperating_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: e80329aa-87c1-4b23-811b-89ef0da977fc
+		summarizeBy: sum
+		sourceColumn: operating_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_income
+		dataType: int64
+		formatString: 0
+		lineageTag: 54bcbe8e-ec10-4d2b-918f-20d59a9ec0b0
+		summarizeBy: sum
+		sourceColumn: operating_income
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_margin_pct
+		dataType: double
+		lineageTag: 201b0cc9-2dfc-4188-a926-d6eea127c97a
+		summarizeBy: sum
+		sourceColumn: operating_margin_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_hospital_quarterly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\nidhi\OneDrive\Desktop\Nidhi\California Hospital Performance\data\03_analytical_tables\fact_hospital_quarterly.csv"),[Delimiter=",", Columns=34, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"hospital_id", Int64.Type}, {"reporting_quarter", Int64.Type}, {"staffed_beds", Int64.Type}, {"total_discharges", Int64.Type}, {"ltc_discharges", Int64.Type}, {"total_inpatient_days", Int64.Type}, {"ltc_inpatient_days", Int64.Type}, {"total_outpatient_visits", Int64.Type}, {"medicare_capitation_revenue", Int64.Type}, {"medi_cal_capitation_revenue", Int64.Type}, {"county_capitation_revenue", Int64.Type}, {"third_party_capitation_revenue", Int64.Type}, {"total_capitation_revenue", Int64.Type}, {"medicare_net_revenue", Int64.Type}, {"medicare_managed_care_net_revenue", Int64.Type}, {"medi_cal_net_revenue", Int64.Type}, {"medi_cal_managed_care_net_revenue", Int64.Type}, {"county_net_revenue", Int64.Type}, {"county_managed_care_net_revenue", Int64.Type}, {"third_party_net_revenue", Int64.Type}, {"third_party_managed_care_net_revenue", Int64.Type}, {"indigent_net_revenue", Int64.Type}, {"other_net_revenue", Int64.Type}, {"total_net_patient_revenue", Int64.Type}, {"bad_debt", Int64.Type}, {"total_revenue_deductions", Int64.Type}, {"other_operating_revenue", Int64.Type}, {"total_operating_expenses", Int64.Type}, {"operating_depreciation_amortization", Int64.Type}, {"physician_compensation", Int64.Type}, {"net_nonoperating_revenue", Int64.Type}, {"operating_revenue", Int64.Type}, {"operating_income", Int64.Type}, {"operating_margin_pct", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

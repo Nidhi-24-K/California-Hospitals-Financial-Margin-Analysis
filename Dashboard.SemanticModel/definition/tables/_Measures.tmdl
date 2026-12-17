@@ -1,0 +1,117 @@
+table _Measures
+	lineageTag: ee20e74e-a63c-4f6a-b5ca-e9e895030296
+
+	measure 'Margin 2025 Q1' = CALCULATE([Operating Margin %], dim_quarter[reporting_quarter] = 20251)
+		formatString: 0.00%
+		displayFolder: 02_Trends (25Q1 vs 26Q2)
+		lineageTag: 8fb97f31-a30d-48c4-801b-6f00d6b98f2e
+
+	measure 'Total Margin %' = DIVIDE([Total Operating Income] + SUM(fact_hospital_quarterly[net_nonoperating_revenue]), [Total Operating Revenue], 0)
+		formatString: 0.00%
+		displayFolder: 01_Core Totals & Margins
+		lineageTag: a37cf227-b5ab-4e84-831b-2a3a7a936192
+
+	measure 'Margin 2026 Q2' = CALCULATE([Operating Margin %], dim_quarter[reporting_quarter] = 20262)
+		formatString: 0.00%
+		displayFolder: 02_Trends (25Q1 vs 26Q2)
+		lineageTag: dbc4dc1e-728c-4fbe-bd24-ea594602fbaf
+
+	measure 'Margin Change (pp)' = IF(NOT ISBLANK([Margin 2025 Q1]) && NOT ISBLANK([Margin 2026 Q2]), [Margin 2026 Q2] - [Margin 2025 Q1])
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 02_Trends (25Q1 vs 26Q2)
+		lineageTag: 1a279d5d-be6a-42cd-a885-4dbe2523d658
+
+	measure 'Revenue % Change' = VAR S = CALCULATE([Total Operating Revenue], dim_quarter[reporting_quarter] = 20251) VAR E = CALCULATE([Total Operating Revenue], dim_quarter[reporting_quarter] = 20262) RETURN IF(S > 0 && E > 0, DIVIDE(E - S, S))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02_Trends (25Q1 vs 26Q2)
+		lineageTag: 70f747d0-00a3-4d45-a9b6-4942f3803aaf
+
+	measure 'Expense % Change' = VAR S = CALCULATE([Total Operating Expenses], dim_quarter[reporting_quarter] = 20251) VAR E = CALCULATE([Total Operating Expenses], dim_quarter[reporting_quarter] = 20262) RETURN IF(S > 0 && E > 0, DIVIDE(E - S, S))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02_Trends (25Q1 vs 26Q2)
+		lineageTag: 4edbfea9-600b-4a86-89f8-9357f70c70b6
+
+	measure 'Hospitals Negative Margin' = COUNTROWS(FILTER(VALUES(dim_hospital[hospital_id]), [Operating Margin %] < 0 && [Total Operating Revenue] > 0))
+		formatString: #,0
+		displayFolder: 03_Triage & KPIs
+		lineageTag: 02f8e47c-5368-4ede-bddd-88f54c993e84
+
+	measure 'Review Priority' = SWITCH(TRUE(), ISBLANK([Margin 2026 Q2]), "Incomplete Data", [Margin 2026 Q2] < 0 && [Margin Change (pp)] < -0.02, "1 - High Priority", [Margin 2026 Q2] < 0 || [Margin Change (pp)] < -0.03, "2 - Watchlist", "3 - Stable")
+		displayFolder: 03_Triage & KPIs
+		lineageTag: f2b937c4-d156-484d-93d2-c7eb6d6058c9
+
+	measure 'Op Rev per Discharge' = DIVIDE([Total Operating Revenue], SUM(fact_hospital_quarterly[total_discharges]))
+		formatString: $#,0;-$#,0;$0
+		displayFolder: 04_Root Cause Drivers
+		lineageTag: 2e86159a-843f-44e6-a799-9edeb9de6c23
+
+	measure 'Op Exp per Discharge' = DIVIDE([Total Operating Expenses], SUM(fact_hospital_quarterly[total_discharges]))
+		formatString: $#,0;-$#,0;$0
+		displayFolder: 04_Root Cause Drivers
+		lineageTag: 80dcc362-8d35-417e-b88f-5f7b64a0cabc
+
+	measure 'Commercial Net Rev' = SUM(fact_hospital_quarterly[third_party_net_revenue]) + SUM(fact_hospital_quarterly[third_party_managed_care_net_revenue])
+		formatString: $#,0;-$#,0;$0
+		displayFolder: 04_Root Cause Drivers
+		lineageTag: 40796482-670c-4164-8be5-4773de73aae3
+
+	measure 'Medicare Net Rev' = SUM(fact_hospital_quarterly[medicare_net_revenue]) + SUM(fact_hospital_quarterly[medicare_managed_care_net_revenue])
+		formatString: $#,0;-$#,0;$0
+		displayFolder: 04_Root Cause Drivers
+		lineageTag: f6f3dff2-d11f-4451-8314-935fe432239a
+
+	measure 'Medi-Cal Net Rev' = SUM(fact_hospital_quarterly[medi_cal_net_revenue]) + SUM(fact_hospital_quarterly[medi_cal_managed_care_net_revenue])
+		formatString: $#,0;-$#,0;$0
+		displayFolder: 04_Root Cause Drivers
+		lineageTag: dd688bcb-2545-431d-9f77-44d1bc94cf4f
+
+	measure 'Other & Indigent Net Rev' = SUM(fact_hospital_quarterly[total_net_patient_revenue]) - ([Commercial Net Rev] + [Medicare Net Rev] + [Medi-Cal Net Rev])
+		formatString: $#,0;-$#,0;$0
+		displayFolder: 04_Root Cause Drivers
+		lineageTag: d799d1a8-8941-4698-a37d-cb69880e8ea6
+
+	measure 'Bad Debt %' = DIVIDE(SUM(fact_hospital_quarterly[bad_debt]), SUM(fact_hospital_quarterly[total_net_patient_revenue]))
+		formatString: 0.00%
+		displayFolder: 04_Root Cause Drivers
+		lineageTag: c88cdc9f-f1ed-48c0-aefb-dcc16f60d214
+
+	measure ALOS = DIVIDE(SUM(fact_hospital_quarterly[total_inpatient_days]), SUM(fact_hospital_quarterly[total_discharges]))
+		formatString: 0.00
+		displayFolder: 04_Root Cause Drivers
+		lineageTag: 940afcf8-a221-4f5e-af40-4b922e91c22a
+
+	measure 'Staffed Bed Occupancy %' = DIVIDE(SUM(fact_hospital_quarterly[total_inpatient_days]), SUMX(fact_hospital_quarterly, fact_hospital_quarterly[staffed_beds] * SWITCH(RELATED(dim_quarter[quarter]), 1, 90, 2, 91, 92)))
+		formatString: 0.0%
+		displayFolder: 04_Root Cause Drivers
+		lineageTag: 4e39f98f-90cf-49da-abfa-64a2952c56ea
+
+	measure 'Total Discharges' = SUM(fact_hospital_quarterly[total_discharges])
+		formatString: #,0
+		displayFolder: 04_Root Cause Drivers
+		lineageTag: 30e85b8a-2139-4488-9900-8ad81c3ed38a
+
+	measure 'Total Outpatient Visits' = SUM(fact_hospital_quarterly[total_outpatient_visits])
+		formatString: #,0
+		displayFolder: 04_Root Cause Drivers
+		lineageTag: 3c0678d5-48f1-469b-aa85-3780fe03dc50
+
+	measure 'Total Operating Revenue' = SUM(fact_hospital_quarterly[operating_revenue])
+		formatString: $#,0;-$#,0;$0
+		displayFolder: 01_Core Totals & Margins
+		lineageTag: 86ee49f9-0262-42d7-8ef9-d2fe5bad5584
+
+	measure 'Total Operating Expenses' = SUM(fact_hospital_quarterly[total_operating_expenses])
+		formatString: $#,0;-$#,0;$0
+		displayFolder: 01_Core Totals & Margins
+		lineageTag: 60e97906-492c-4734-9d8a-d6c73c63a62d
+
+	measure 'Total Operating Income' = SUM(fact_hospital_quarterly[operating_income])
+		formatString: $#,0;-$#,0;$0
+		displayFolder: 01_Core Totals & Margins
+		lineageTag: 597e5e32-44fc-4ac8-954d-c65f98fc1917
+
+	measure 'Operating Margin %' = DIVIDE([Total Operating Income], [Total Operating Revenue], 0)
+		formatString: 0.00%
+		displayFolder: 01_Core Totals & Margins
+		lineageTag: 54750e9a-b6e0-4e63-87a2-218e28b845c0
+
