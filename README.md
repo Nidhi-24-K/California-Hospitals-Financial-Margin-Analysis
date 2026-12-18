@@ -69,7 +69,7 @@ The review-priority measure classifies hospitals as **High Priority** when their
 2. Examine and investigate revenue and expense changes among similar hospitals to identify financial pressures.
 3. Ask revenue-cycle teams to investigate the rise in bad debt within comparable groups, including collections and payer composition.
 
-[Watch the dashboard demo](assets/demo.mp4)
+https://github.com/user-attachments/assets/103ddea0-8abc-4989-8681-0de903f9e04a
 
 ## Limitations
 
