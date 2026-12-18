@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">Hospital financial review</title>
+<desc id="desc">A hospital, a finance analyst reviewing financial documents, and a set of files awaiting review illustrate the business problem.</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e5f2f7"/><stop offset="1" stop-color="#f5f9fb"/></linearGradient>
+  <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#cbdfe8"/></linearGradient>
+  <pattern id="windows" width="31" height="31" patternUnits="userSpaceOnUse"><rect x="5" y="5" width="19" height="19" rx="3" fill="#77a9bc"/><path d="M7 18 L20 7" stroke="#a9ccd8" stroke-width="2"/></pattern>
+</defs>
+<rect width="900" height="420" rx="18" fill="url(#sky)"/>
+<circle cx="735" cy="95" r="55" fill="#d6e9ed"/>
+<path d="M0 310 Q160 282 315 306 T600 300 T900 306 V420 H0Z" fill="#d5e8e6"/>
+<path d="M0 343 Q230 324 425 340 T900 337 V420 H0Z" fill="#b9d9d3"/>
+<!-- Hospital -->
+<g stroke="#416579" stroke-width="2" stroke-linejoin="round">
+  <path d="M58 173 L174 147 L294 169 L294 314 L174 329 L58 308Z" fill="#bed4df"/>
+  <path d="M58 173 L174 193 L294 169 L174 147Z" fill="#eef5f7"/>
+  <path d="M58 173 L174 193 V329 L58 308Z" fill="url(#wall)"/>
+  <path d="M174 193 L294 169 V314 L174 329Z" fill="#a9c5d3"/>
+  <rect x="90" y="110" width="134" height="192" rx="3" fill="url(#wall)"/>
+  <path d="M90 110 L107 99 H238 L224 110Z" fill="#d0e2e9"/>
+  <path d="M224 110 L238 99 V290 L224 302Z" fill="#9ab8c8"/>
+  <rect x="97" y="159" width="120" height="111" fill="url(#windows)" stroke="none"/>
+  <rect x="139" y="271" width="37" height="31" rx="2" fill="#50849b"/>
+  <path d="M157 272 V301" stroke="#d7edf3"/>
+  <rect x="135" y="117" width="44" height="36" rx="5" fill="#247b88" stroke="none"/>
+  <path d="M152 122 H162 V130 H170 V140 H162 V148 H152 V140 H144 V130 H152Z" fill="#fff" stroke="none"/>
+</g>
+<g fill="#6a9d91"><circle cx="43" cy="296" r="16"/><circle cx="53" cy="284" r="13"/><circle cx="281" cy="308" r="15"/></g>
+<!-- Analyst and desk -->
+<g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M340 302 Q341 234 376 217 Q399 205 422 220 Q443 238 450 298Z" fill="#286d82" stroke="#20576b" stroke-width="3"/>
+  <path d="M374 217 L396 245 L416 218 L404 211 H385Z" fill="#e8f2f5"/>
+  <path d="M383 204 L383 220 Q395 231 406 219 L406 200Z" fill="#b57961"/>
+  <path d="M369 165 Q370 140 397 139 Q426 141 427 169 L422 193 Q412 216 394 214 Q374 209 369 187Z" fill="#ce9576"/>
+  <path d="M368 180 Q353 153 375 140 Q389 125 412 136 Q435 141 429 165 Q418 167 407 151 Q392 168 371 167Z" fill="#293e50"/>
+  <path d="M404 183 Q411 187 418 182" fill="none" stroke="#8f5e50" stroke-width="2"/>
+  <path d="M353 249 Q363 273 405 285 L457 268" fill="none" stroke="#286d82" stroke-width="21"/>
+  <path d="M448 270 Q462 259 474 263 L486 268 Q478 275 456 279Z" fill="#ce9576"/>
+  <path d="M310 303 L555 303 L584 319 H295Z" fill="#739bad" stroke="#416579" stroke-width="2"/>
+  <path d="M312 319 H562 V341 H312Z" fill="#507b91"/>
+  <path d="M338 341 V379 M542 341 V379" stroke="#507b91" stroke-width="9"/>
+  <path d="M409 300 L456 273 L514 278 L485 304Z" fill="#fff" stroke="#89a8b7" stroke-width="2"/>
+  <path d="M436 294 L479 295 M447 288 L490 289 M458 282 L500 284" stroke="#9db8c5" stroke-width="2"/>
+  <circle cx="486" cy="246" r="19" fill="#d9eef4" fill-opacity=".8" stroke="#23677c" stroke-width="5"/>
+  <path d="M499 260 L511 274" stroke="#23677c" stroke-width="7"/>
+</g>
+<!-- Review files -->
+<g stroke="#55798a" stroke-width="2" stroke-linejoin="round">
+  <path d="M616 212 H668 L679 222 H810 V313 H616Z" fill="#83b6bd"/>
+  <path d="M632 180 L749 170 L761 256 L643 268Z" fill="#fff"/>
+  <path d="M649 193 L730 186 M651 205 L732 198 M653 217 L709 211" stroke="#a5bfca" stroke-width="4" stroke-linecap="round"/>
+  <path d="M699 192 H784 L795 276 H710Z" fill="#f9fcfd"/>
+  <path d="M715 207 H771 M717 219 H775 M719 231 H763" stroke="#a5bfca" stroke-width="4" stroke-linecap="round"/>
+  <path d="M603 239 H673 L687 249 H818 L806 319 H612Z" fill="#5a9da7"/>
+  <rect x="671" y="270" width="75" height="23" rx="4" fill="#e5f3f1" stroke="none"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#284b60" text-anchor="middle">
+  <text x="155" y="389">Hospital reports</text>
+  <text x="435" y="389">Financial review</text>
+  <text x="710" y="389">Follow-up decisions</text>
+</g>
+</svg>
