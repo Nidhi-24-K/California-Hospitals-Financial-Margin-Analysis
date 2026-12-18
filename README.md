@@ -20,8 +20,7 @@ Based on the findings, I recommend that hospital finance leaders
 | Loss-making hospitals | **178** | **166** | **−12 hospitals** |
 | Operating revenue per discharge | **$55,580** | **$64,265** | **+15.6%** |
 | Operating expense per discharge | **$55,074** | **$61,009** | **+10.8%** |
-|  |
-| 
+
 ## Business Problem
 
 Hospital finance teams need to know where operating margins are weak or worsening and which hospitals should be reviewed first. Quarterly hospital data includes financial measures by payer, bad debt, discharges, inpatient days, and staffed beds, but these measures need to be organized into a useful analysis to make decisions.
